@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>추억여행</title>
+<style>
+  body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+  }
+
+  h3 { color: #333; margin-top: 20px; }
+
+  #bg-color-container { margin: 10px 0 20px 0; }
+
+  .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      justify-items: center;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+  }
+
+  .gallery img {
+      width: 100%;
+      max-width: 300px;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.3s;
+  }
+
+  .gallery img:hover { transform: scale(1.05); }
+
+  .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+      padding: 20px;
+      box-sizing: border-box;
+  }
+
+  .modal img {
+      width: auto;
+      height: auto;
+      max-width: 95vw;
+      max-height: 95vh;
+      border-radius: 10px;
+      box-shadow: 2px 2px 12px rgba(255,255,255,0.5);
+  }
+
+  .close { position: absolute; top: 15px; right: 25px; color: white; font-size: 30px; font-weight: bold; text-decoration: none; cursor: pointer; z-index: 1001; }
+  .close:hover { color: #ccc; }
+
+  .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      padding: 10px;
+      background-color: rgba(0,0,0,0.3);
+      border-radius: 50%;
+      z-index: 1001;
+  }
+  .prev:hover, .next:hover { background-color: rgba(0,0,0,0.6); }
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+  @media (max-width: 900px) {
+      .gallery img { max-width: 100%; height: 400px; }
+      .prev, .next { font-size: 30px; padding: 8px; }
+      .close { font-size: 25px; top: 10px; right: 15px; }
+  }
+
+  @media (max-width: 600px) {
+      .gallery { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+      .gallery img { height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<h3>나의 사진 저장소</h3>
+
+<div id="bg-color-container">
+  <label for="bg-color">배경 색 선택:</label>
+  <input type="color" id="bg-color" value="#f9f9f9">
+</div>
+
+<audio controls autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  브라우저가 오디오를 지원하지 않습니다.
+</audio>
+
+<div class="gallery">
+  <img src="https://i.imgur.com/1A1Q7ZH.jpg" alt="베트남여행">
+  <img src="https://i.imgur.com/3JqY5vL.jpg" alt="베트남여행">
+  <img src="https://i.imgur.com/nM7T5Lh.jpg" alt="베트남여행">
+  <img src="https://i.imgur.com/BxDg3Xn.jpg" alt="베트남여행">
+  <img src="https://i.imgur.com/V9i9dUq.jpg" alt="베트남여행">
+  <img src="https://i.imgur.com/TKJ0q9R.jpg" alt="베트남여행">
+</div>
+
+<div id="modal" class="modal">
+  <span class="close">&times;</span>
+  <span class="prev">&#10094;</span>
+  <img id="modal-img" src="">
+  <span class="next">&#10095;</span>
+</div>
+
+<script>
+const galleryImages = document.querySelectorAll(".gallery img");
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modal-img");
+const closeBtn = document.querySelector(".close");
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+const colorPicker = document.getElementById("bg-color");
+
+let currentIndex = 0;
+
+galleryImages.forEach((img, index) => {
+  img.addEventListener("click", () => {
+      modal.style.display = "flex";
+      modalImg.src = img.src;
+      currentIndex = index;
+  });
+});
+
+closeBtn.addEventListener("click", () => { modal.style.display = "none"; });
+
+prevBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+  modalImg.src = galleryImages[currentIndex].src;
+});
+
+nextBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % galleryImages.length;
+  modalImg.src = galleryImages[currentIndex].src;
+});
+
+modal.addEventListener("click", (e) => { if(e.target === modal) modal.style.display = "none"; });
+
+colorPicker.addEventListener("input", (e) => {
+    document.body.style.backgroundColor = e.target.value;
+});
+</script>
+
+</body>
+</html>
